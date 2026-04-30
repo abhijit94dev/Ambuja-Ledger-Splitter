@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ambuja Smart Ledger Splitter</title>
+  <style>
+    /* Google Font রিমুভ করে সেফ System Fonts ব্যবহার করা হয়েছে */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      display: flex; justify-content: center; align-items: center; min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px 40px 20px 40px; border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 480px; text-align: center; position: relative;
+      backdrop-filter: blur(10px);
+    }
+    
+    .app-logo {
+        width: 80px; height: 80px; margin-bottom: 15px;
+    }
+
+    h2 { color: #2d3748; font-size: 24px; margin-bottom: 5px; font-weight: 700; }
+    p.subtitle { color: #718096; font-size: 14px; margin-bottom: 25px; }
+    
+    .upload-area {
+      border: 2px dashed #a0aec0; border-radius: 12px; padding: 30px 20px;
+      background: #f7fafc; transition: all 0.3s ease; position: relative; cursor: pointer;
+    }
+    .upload-area:hover { border-color: #667eea; background: #ebf4ff; }
+    .upload-area svg { width: 40px; height: 40px; fill: #667eea; margin-bottom: 10px; }
+    .upload-area span { display: block; color: #4a5568; font-weight: 600; font-size: 15px; }
+    .upload-area input[type="file"] {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer;
+    }
+
+    button {
+      width: 100%; margin-top: 20px; padding: 16px; font-size: 16px; font-weight: 700;
+      color: #fff; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none; border-radius: 12px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4); }
+    button:disabled { background: #cbd5e0; cursor: not-allowed; transform: none; box-shadow: none; color: #718096; }
+
+    .loader-container { display: none; margin-top: 20px; flex-direction: column; align-items: center; }
+    .spinner {
+      width: 40px; height: 40px; border: 4px solid #e2e8f0;
+      border-top-color: #667eea; border-radius: 50%;
+      animation: spin 1s linear infinite; margin-bottom: 15px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #statusText { font-size: 14px; font-weight: 600; color: #4a5568; }
+    #customerHighlight { font-size: 13px; color: #764ba2; margin-top: 5px; font-style: italic; min-height: 20px;}
+
+    .message { margin-top: 20px; font-weight: 600; padding: 15px; border-radius: 8px; display: none; }
+    .message.success { background: #c6f6d5; color: #22543d; display: block; border: 1px solid #9ae6b4;}
+    .message.error { background: #fed7d7; color: #742a2a; display: block; border: 1px solid #feb2b2;}
+
+    .footer { margin-top: 25px; font-size: 12px; color: #a0aec0; border-top: 1px solid #e2e8f0; padding-top: 15px;}
+    .footer a { color: #667eea; text-decoration: none; font-weight: 600; transition: color 0.2s;}
+    .footer a:hover { color: #764ba2; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="logo.svg" alt="Ambuja Smart Ledger Splitter Logo" class="app-logo">
+    
+    <h2>Ambuja Smart Ledger Splitter</h2>
+    <p class="subtitle">Group ledger pages by Dealer Name automatically</p>
+    
+    <div class="upload-area">
+      <svg viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM18 20H6V4h5v6h6v10z"/>
+        <path d="M12 11l-3 3h2v4h2v-4h2l-3-3z"/>
+      </svg>
+      <span id="fileCountText">Drag & Drop or Click to Select PDFs</span>
+      <input type="file" id="pdfInput" accept="application/pdf" multiple />
+    </div>
+
+    <button id="processBtn">Process & Generate ZIP</button>
+    
+    <div class="loader-container" id="loaderBox">
+      <div class="spinner"></div>
+      <div id="statusText">Initializing...</div>
+      <div id="customerHighlight"></div>
+    </div>
+
+    <div id="resultMessage" class="message"></div>
+
+    <div class="footer">
+      Developed with ❤️ by <a href="https://github.com/abhijit94dev" target="_blank">Abhijit Das</a>
+    </div>
+  </div>
+
+  <script src="libs/jszip.min.js"></script>
+  <script src="libs/pdf-lib.min.js"></script>
+  <script src="libs/pdf.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="redGrad" x1="16" y1="16" x2="56" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    
+    <linearGradient id="blueGrad" x1="72" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#448AFF"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <path d="M 24 16 H 56 L 40 112 H 24 C 19.6 112 16 108.4 16 104 V 24 C 16 19.6 19.6 16 24 16 Z" fill="url(#redGrad)"/>
+    
+    <path d="M 72 16 H 88 L 112 40 V 104 C 112 108.4 108.4 112 104 112 H 56 L 72 16 Z" fill="url(#blueGrad)"/>
+    
+    <path d="M 88 16 V 36 C 88 38.2 89.8 40 92 40 H 112 L 88 16 Z" fill="#0D47A1"/>
+
+    <line x1="28" y1="48" x2="42" y2="48" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <line x1="28" y1="72" x2="38" y2="72" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <line x1="28" y1="96" x2="34" y2="96" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+
+    <line x1="74" y1="48" x2="100" y2="48" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <line x1="70" y1="72" x2="100" y2="72" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <line x1="66" y1="96" x2="100" y2="96" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>
